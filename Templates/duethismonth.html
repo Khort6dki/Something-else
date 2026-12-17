@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Due This Month | SJ Financial Dashboard</title>
+	<link rel="stylesheet" href="../Static/Css/duethismonthstyles.css">
+</head>
+<body>
+	<main class="calendar-page">
+		<header class="topbar">
+			<a class="brand" href="/" aria-label="SJ Financial Dashboard home">SJ Financial Dashboard</a>
+			<h1>Due this month</h1>
+		</header>
+
+		<section class="calendar-layout" aria-label="Bills calendar">
+			<aside class="calendar-sidebar" aria-label="Calendar tools">
+				<button class="today-button" type="button" data-calendar-today>Today</button>
+				<p class="sidebar-label">Calendars</p>
+				<label class="calendar-filter">
+					<input type="checkbox" checked data-calendar-filter="due">
+					<span class="calendar-color" aria-hidden="true"></span>
+					Bills and payments
+				</label>
+				<p class="sidebar-note">Select a date to view its scheduled bills.</p>
+			</aside>
+
+			<section class="calendar-main" aria-label="Monthly calendar">
+				<div class="calendar-toolbar">
+					<div class="month-navigation">
+						<button type="button" class="icon-button" data-calendar-previous aria-label="Previous month">&#8249;</button>
+						<button type="button" class="icon-button" data-calendar-next aria-label="Next month">&#8250;</button>
+						<h2 data-calendar-month aria-live="polite">Calendar</h2>
+					</div>
+					<div class="view-picker" role="group" aria-label="Calendar view">
+						<button type="button" class="view-button is-active" aria-pressed="true" data-calendar-view="month">Month</button>
+						<button type="button" class="view-button" aria-pressed="false" data-calendar-view="week">Week</button>
+						<button type="button" class="view-button" aria-pressed="false" data-calendar-view="day">Day</button>
+					</div>
+				</div>
+
+				<div class="calendar-grid" data-calendar-grid role="grid" aria-label="Monthly bills calendar">
+					<div class="weekday" role="columnheader">Sun</div>
+					<div class="weekday" role="columnheader">Mon</div>
+					<div class="weekday" role="columnheader">Tue</div>
+					<div class="weekday" role="columnheader">Wed</div>
+					<div class="weekday" role="columnheader">Thu</div>
+					<div class="weekday" role="columnheader">Fri</div>
+					<div class="weekday" role="columnheader">Sat</div>
+					<div class="calendar-loading" role="status">Loading calendar…</div>
+				</div>
+			</section>
+		</section>
+	</main>
+    <script src="../Static/Javascript/duethismonth.js"></script>
+</body>
+</html>

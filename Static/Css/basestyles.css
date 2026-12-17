@@ -1,0 +1,10 @@
+.sidebar {
+    width: 220px;
+    background: var(--navy);
+    color: #fff;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 auto 0 0;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Billing &amp; Invoices</title>
+    <link rel="stylesheet" href="../Static/Css/billingstyles.css">
+</head>
+<body>
+	<main>
+		<header>
+			<div>
+				<h1>Billing</h1>
+				<p class="subtitle">Create invoices and keep track of their payment status.</p>
+			</div>
+		</header>
+
+		<section class="panel create-panel" aria-labelledby="create-title">
+			<h2 id="create-title">Create invoice</h2>
+			<form id="invoice-form">
+				<div class="form-grid">
+					<div class="field">
+						<label for="invoice-number">Invoice number</label>
+						<input id="invoice-number" name="invoiceNumber" required maxlength="50" placeholder="INV-2026-001">
+					</div>
+					<div class="field">
+						<label for="customer">Customer</label>
+						<input id="customer" name="customer" required maxlength="100" placeholder="Customer name">
+					</div>
+                    <div class="field">
+						<label for="invoice-date">Invoice date</label>
+						<input id="invoice-date" name="invoiceDate" type="date" required>
+					</div>
+					<div class="field">
+						<label for="due-date">Due date</label>
+						<input id="due-date" name="dueDate" type="date" required>
+					</div>
+				</div>
+
+				<div class="line-items">
+					<div class="line-items-header">
+						<h3>Line items</h3>
+						<button id="add-line-item" class="secondary-button" type="button">+ Add line item</button>
+					</div>
+                    <div id="line-items" class="line-items-list"></div>
+					<div class="invoice-total"><span>Total</span><strong id="invoice-total">R0.00</strong></div>
+				</div>
+
+				<button type="submit">Create invoice</button>
+				<p id="form-notice" class="notice" role="alert" hidden></p>
+			</form>
+		</section>
+
+		<section class="panel" aria-labelledby="invoices-title">
+			<div class="toolbar">
+				<h2 id="invoices-title">Invoices</h2>
+				<input class="search" id="invoice-search" type="search" aria-label="Search invoices" placeholder="Search by invoice, customer, or status">
+			</div>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr><th>Invoice</th><th>Customer</th><th>Description</th><th>Due date</th><th>Amount</th><th>Status</th><th>Change status</th><th><span class="visually-hidden">Actions</span></th></tr>
+					</thead>
+					<tbody id="invoice-list"></tbody>
+				</table>
+				<div id="empty-state" class="empty">No invoices yet. Create one above to get started.</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Confirmation shown before an invoice is deleted -->
+	<dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+		<form method="dialog">
+			<h2 id="confirm-title">Delete invoice?</h2>
+			<p id="confirm-message"></p>
+			<div class="dialog-actions">
+				<button class="secondary-button" type="submit" value="cancel">Cancel</button>
+				<button class="danger-button" type="submit" value="delete">Delete</button>
+			</div>
+		</form>
+	</dialog>
+	<script src="../Static/Javascript/billing.js"></script>
+</body>
+</html>

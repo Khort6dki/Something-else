@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../Static/Css/adminpanelstyles.css">
+</head>
+<body>
+	<div class="app">
+		<aside>
+			<div class="brand"><span class="logo">SJ</span> Admin Panel</div>
+			<nav aria-label="Main navigation">
+				<div class="nav-title">Menu</div>
+				<a class="selected" href="#overview">▦ &nbsp; Admin</a>
+				<a href="#users">♙ &nbsp; Users</a>
+				<a href="#transactions">↔ &nbsp; Transactions</a>
+				<a href="#reports">▤ &nbsp; Reports</a>
+				<div class="nav-title">Account</div>
+				<a href="#settings">⚙ &nbsp; Settings</a>
+			</nav>
+		</aside>
+		<main id="overview">
+			<header><div class="crumb">Dashboard &nbsp; / &nbsp; <strong>Overview</strong></div><div class="admin"><span class="avatar">AD</span> Admin</div></header>
+			<div class="content">
+				<section class="heading"><div><h1>Overview</h1><p class="sub">Welcome back. Here’s a summary of your dashboard.</p></div><button type="button">＋ Add user</button></section>
+				<section class="metrics" aria-label="Dashboard metrics">
+					<article class="card metric"><div class="label">Total users</div><div class="value">2,845</div><div class="change">↑ 8.2% this month</div></article>
+					<article class="card metric"><div class="label">Total balance</div><div class="value">$184,290</div><div class="change">↑ 4.6% this month</div></article>
+					<article class="card metric"><div class="label">Transactions</div><div class="value">1,294</div><div class="change">↑ 12.1% this month</div></article>
+					<article class="card metric"><div class="label">Pending reviews</div><div class="value">18</div><div class="change" style="color:#946200">Needs attention</div></article>
+				</section>
+				<section class="card" id="users">
+					<div class="table-head"><h2>Recent users</h2><input type="search" placeholder="Search users..." aria-label="Search users"></div>
+					<div class="scroll"><table>
+						<thead><tr><th>User</th><th>Account type</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+						<tbody>
+							<tr><td>Jamie Davis<div class="email">jamie.davis@example.com</div></td><td>Personal</td><td>Oct 24, 2024</td><td><span class="badge">Active</span></td><td><a class="view" href="#jamie">View</a></td></tr>
+							<tr><td>Riley Kim<div class="email">riley.kim@example.com</div></td><td>Business</td><td>Oct 23, 2024</td><td><span class="badge pending">Pending</span></td><td><a class="view" href="#riley">Review</a></td></tr>
+							<tr><td>Morgan Taylor<div class="email">morgan.taylor@example.com</div></td><td>Personal</td><td>Oct 22, 2024</td><td><span class="badge">Active</span></td><td><a class="view" href="#morgan">View</a></td></tr>
+						</tbody>
+					</table></div>
+					<div class="foot"><span>Showing 3 of 2,845 users</span><a class="view" href="#all-users">View all users →</a></div>
+				</section>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

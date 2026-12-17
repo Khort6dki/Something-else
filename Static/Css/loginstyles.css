@@ -1,0 +1,45 @@
+/* start of css for the login file */
+
+* { box-sizing: border-box; }
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(circle at 15% 15%, #1b4540, transparent 38%), #101827;
+    color: #eef4f7;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.login-card {
+    width: min(100%, 430px);
+    padding: 40px;
+    border: 1px solid #ffffff1a;
+    border-radius: 18px;
+    background: #172235;
+    box-shadow: 0 24px 70px #0006;
+}
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+.brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #34d399; color: #09241d; font-weight: 800; }
+.brand-name { font-size: 15px; font-weight: 700; }
+.brand-subtitle { margin-top: 3px; color: #94a3b8; font-size: 12px; }
+h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.03em; }
+.intro { margin: 0 0 28px; color: #a4b1c1; font-size: 14px; line-height: 1.6; }
+.field { margin-bottom: 19px; }
+label { display: block; margin-bottom: 8px; color: #d7e0ea; font-size: 13px; font-weight: 600; }
+input[type="email"], input[type="password"] { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #3b4a60; border-radius: 9px; outline: none; background: #111b2a; color: #f1f5f9; font: inherit; font-size: 14px; }
+input::placeholder { color: #8290a3; }
+input:focus { border-color: #34d399; box-shadow: 0 0 0 3px #34d39930; }
+.options { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 5px 0 24px; font-size: 13px; }
+.remember { display: flex; align-items: center; gap: 8px; margin: 0; color: #c2ccd8; font-weight: 400; }
+.remember input { accent-color: #34d399; }
+a { color: #54ddb0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { width: 100%; min-height: 48px; border: 0; border-radius: 9px; background: #34d399; color: #09241d; cursor: pointer; font: inherit; font-size: 14px; font-weight: 750; }
+button:hover { background: #6ee7b7; }
+button:focus-visible, a:focus-visible { outline: 3px solid #a7f3d0; outline-offset: 3px; }
+.note { margin: 24px 0 0; color: #94a3b8; text-align: center; font-size: 12px; }
+@media (max-width: 480px) { .login-card { padding: 30px 24px; } 
+}
+
+/* end of css for the login file */

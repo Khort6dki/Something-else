@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SJ Financial Dashboard</title>
+  <link rel="stylesheet" href="../Static/Css/indexstyles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">SJ</div><span class="brand-text">SJ Financial Services</span></div>
+      <nav class="nav">
+        <a class="active" href="#"><span>◫</span><span>Overview</span></a>
+        <a href="#"><span>↗</span><span>SARS</span></a>
+        <a href="#"><span>▦</span><span>CIPC</span></a>
+        <a href="#"><span>◷</span><span>Secretarial</span></a>
+        <a href="#"><span>⚙</span><span>Staff Workload</span></a>
+        <a href="#"><span>⚙</span><span>Reports</span></a>
+        <a href="#"><span>⚙</span><span>Billing</span></a>
+        <a href="#"><span>⚙</span><span>Settings</span></a>
+        <a href="#"><span>⚙</span><span>Admin Panel</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>Dashboard</h1>
+        <div class="profile">
+          <div><strong>Antony Sithole </strong><br><small style="color:#667085">Administrator</small></div>
+          <div class="avatar">ACS</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="metrics">
+          <article class="card metric"><div class="metric-label">Total Balance</div><div class="metric-value">$84,560.00</div><div class="metric-change positive">↗ 12.5% from last month</div></article>
+          <article class="card metric"><div class="metric-label">Monthly Income</div><div class="metric-value">$12,480.00</div><div class="metric-change positive">↗ 8.2% from last month</div></article>
+          <article class="card metric"><div class="metric-label">Monthly Expenses</div><div class="metric-value">$7,250.00</div><div class="metric-change negative">↗ 3.1% from last month</div></article>
+          <article class="card metric"><div class="metric-label">Savings Rate</div><div class="metric-value">41.9%</div><div class="metric-change positive">↗ 5.4% from last month</div></article>
+        </div>
+
+        <div class="grid">
+          <article class="card panel">
+            <div class="panel-header"><h2>Cash Flow</h2><span class="period">Last 6 months⌄</span></div>
+            <div class="chart">
+              <div class="bar-group"><div class="bar income" style="height:58%"></div><div class="bar expense" style="height:38%"></div><span>Jan</span></div>
+              <div class="bar-group"><div class="bar income" style="height:68%"></div><div class="bar expense" style="height:44%"></div><span>Feb</span></div>
+              <div class="bar-group"><div class="bar income" style="height:62%"></div><div class="bar expense" style="height:48%"></div><span>Mar</span></div>
+              <div class="bar-group"><div class="bar income" style="height:76%"></div><div class="bar expense" style="height:52%"></div><span>Apr</span></div>
+              <div class="bar-group"><div class="bar income" style="height:82%"></div><div class="bar expense" style="height:46%"></div><span>May</span></div>
+              <div class="bar-group"><div class="bar income" style="height:91%"></div><div class="bar expense" style="height:55%"></div><span>Jun</span></div>
+            </div>
+            <div class="legend"><span><i style="background:#2457c5"></i>Income</span><span><i style="background:#b9c7dd"></i>Expenses</span></div>
+          </article>
+
+          <article class="card panel">
+            <div class="panel-header"><h2>Recent Transactions</h2><span class="period">View all</span></div>
+            <table class="table">
+              <thead><tr><th>Description</th><th>Date</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Salary Deposit</td><td>Jun 28</td><td class="positive">+$5,200</td></tr>
+                <tr><td>Adobe Creative</td><td>Jun 27</td><td class="negative">-$54.99</td></tr>
+                <tr><td>Client Payment</td><td>Jun 25</td><td class="positive">+$2,400</td></tr>
+                <tr><td>Office Rental</td><td>Jun 24</td><td class="negative">-$1,200</td></tr>
+                <tr><td>Market Return</td><td>Jun 22</td><td class="positive">+$680</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
