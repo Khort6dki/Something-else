@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Company Register</title>
+	<link rel="stylesheet" href="../Static/Css/cipcstyles.css">
+</head>
+<body>
+	<main>
+		<h1>Company Register</h1>
+
+		<div class="filters" role="search" aria-label="Filter companies">
+			<label class="visually-hidden" for="company-search">Search companies</label>
+			<input id="company-search" type="search" placeholder="Search by business name or registration number…" autocomplete="off">
+			<label class="visually-hidden" for="month-filter">Filter by month</label>
+			<select id="month-filter">
+				<option value="">All months</option>
+				<option>January</option><option>February</option><option>March</option>
+				<option>April</option><option>May</option><option>June</option>
+				<option>July</option><option>August</option><option>September</option>
+				<option>October</option><option>November</option><option>December</option>
+			</select>
+		</div>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Business name</th>
+						<th scope="col">Company registration</th>
+						<th scope="col">Company registration date</th>
+						<th scope="col">Month</th>
+						<th scope="col">Notes</th>
+					</tr>
+				</thead>
+				<tbody id="company-rows"></tbody>
+			</table>
+			<p class="empty-state" id="empty-state">No companies to display.</p>
+		</div>
+	</main>
+	    <script src="../Static/Javascript/cipc.js"></script>
+    <body>
+</html>

@@ -1,0 +1,19 @@
+
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; background: #f5f7fa; color: #1f2937; font: 15px Arial, sans-serif; }
+    main { max-width: 1200px; margin: auto; }
+    h1 { margin: 0 0 20px; font-size: 26px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .filters input, .filters select, textarea { border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: inherit; font: inherit; }
+    .filters input, .filters select { min-height: 42px; padding: 8px 12px; }
+    .filters input { flex: 1 1 280px; }
+    .filters select { flex: 0 1 200px; }
+    .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; white-space: nowrap; }
+    textarea { display: block; width: 100%; min-width: 190px; min-height: 68px; padding: 8px; resize: vertical; }
+    .empty-state { padding: 24px; color: #64748b; text-align: center; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) { body { padding: 20px 12px; } }
