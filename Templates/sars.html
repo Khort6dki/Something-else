@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SARS Returns | SJ Financial</title>
+    <link rel="stylesheet" href="../Static/Css/sarsstyles.css">
+</head>
+<body>
+	<div class="layout">
+		<aside>
+			<div class="brand">SJ Financial<small>SARS compliance</small></div>
+			<div class="nav-label">Tax returns</div>
+			<nav class="nav" aria-label="Tax return pages">
+				<button data-page="emp201">EMP201</button><button data-page="emp501" class="active" aria-current="page">EMP501</button>
+				<button data-page="vat201">VAT201</button><button data-page="irp6">IRP6</button><button data-page="itr14">ITR14</button>
+				<button data-page="itr12">ITR12</button><button data-page="payslips">Payslips</button>
+			</nav>
+		</aside>
+		<main>
+			<div class="top"><span>Workspace / SARS compliance</span><span>Finance team</span></div>
+			<header class="heading"><div><h1>SARS compliance</h1><p>Track return periods, assessment years and submission progress.</p></div><div class="fy">Financial year: March – February</div></header>
+			<div class="overview"><div class="card">Return types<strong>7</strong></div><div class="card">Financial year<strong>Mar – Feb</strong></div><div class="card">Workspace<strong>Ready</strong></div></div>
+
+			<section class="panel" id="emp201"><div class="section-head"><h2>EMP201</h2><p>Monthly employer declarations</p></div><div class="table-wrap" data-table="monthly"></div></section>
+			<section class="panel active" id="emp501"><div class="section-head"><h2>EMP501</h2><p>Employer reconciliation by month and year of assessment</p></div><div class="table-wrap" data-table="emp501"></div></section>
+			<section class="panel" id="vat201"><div class="section-head"><h2>VAT201</h2><p>VAT returns grouped by filing cycle</p></div><div class="groups"><div class="group"><h3>Group A</h3><div class="table-wrap" data-table="vatA"></div></div><div class="group"><h3>Group B</h3><div class="table-wrap" data-table="vatB"></div></div></div></section>
+			<section class="panel" id="irp6"><div class="section-head"><h2>IRP6</h2><p>Provisional tax assessments</p></div><div class="table-wrap" data-table="annual-business"></div></section>
+			<section class="panel" id="itr14"><div class="section-head"><h2>ITR14</h2><p>Company income tax returns</p></div><div class="table-wrap" data-table="annual-business"></div></section>
+			<section class="panel" id="itr12"><div class="section-head"><h2>ITR12</h2><p>Individual income tax returns</p></div><div class="table-wrap" data-table="annual-person"></div></section>
+			<section class="panel" id="payslips"><div class="section-head"><h2>Payslips</h2><p>Monthly payslip preparation and distribution</p></div><div class="table-wrap" data-table="monthly-business"></div></section>
+		</main>
+	</div>
+    <script src="../Static/Javascript/sars.js"></script>
+	</body>
+</html>
