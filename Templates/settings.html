@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Settings | SJ Financial</title>
+	<link rel="stylesheet" href="../Static/Css/settingsstyles.css">
+</head>
+<body>
+	<div class="app">
+		<aside class="sidebar">
+			<div class="brand"><span class="brand-mark">SJ</span><span>SJ Financial</span></div>
+			<div class="nav-label">WORKSPACE SETTINGS</div>
+			<nav class="nav" aria-label="Settings pages">
+				<button class="active" data-page="firm"><span class="nav-icon">▦</span>Firm management</button>
+				<button data-page="groups"><span class="nav-icon">◫</span>Group management</button>
+				<button data-page="companies"><span class="nav-icon">▤</span>Company setup</button>
+				<button data-page="staff"><span class="nav-icon">♙</span>Staff setup</button>
+			</nav>
+			<div class="side-note"><strong>Settings workspace</strong>Manage your firm, companies, groups, and team access.</div>
+		</aside>
+		<main>
+			<header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;Settings</div><div class="user"><span class="avatar">AD</span>Administrator</div></header>
+			<div class="content">
+				<section class="page active" id="page-firm">
+					<div class="page-head"><div><div class="eyebrow">Workspace settings</div><h1>Firm management</h1><p>Set up the details and contact information for your firm.</p></div></div>
+					<form class="card local-form">
+						<div class="card-head"><div><h2>Firm details</h2><p>This information represents your firm across the workspace.</p></div></div>
+						<div class="card-body"><div class="form-grid">
+							<div class="field"><label for="firm-name">Firm name *</label><input id="firm-name" name="firmName" placeholder="e.g. SJ Financial Services" required></div>
+							<div class="field"><label for="firm-reg">Registration number</label><input id="firm-reg" name="registration" placeholder="Enter registration number"></div>
+							<div class="field"><label for="firm-email">Business email *</label><input id="firm-email" name="email" type="email" placeholder="hello@yourfirm.com" required></div>
+							<div class="field"><label for="firm-phone">Phone number</label><input id="firm-phone" name="phone" type="tel" placeholder="+1 555 000 0000"></div>
+							<div class="field"><label for="firm-country">Country / region</label><select id="firm-country" name="country"><option value="">Select country</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>South Africa</option><option>Other</option></select></div>
+							<div class="field"><label for="firm-website">Website</label><input id="firm-website" name="website" type="url" placeholder="https://yourfirm.com"></div>
+							<div class="field full"><label for="firm-address">Business address</label><input id="firm-address" name="address" placeholder="Street address, city, postal code"></div>
+						</div><div class="actions"><button class="btn" type="reset">Discard</button><button class="btn primary" type="submit">Save firm details</button></div></div>
+					</form>
+				</section>
+
+				<section class="page" id="page-groups">
+					<div class="page-head"><div><div class="eyebrow">Organization</div><h1>Group management</h1><p>Create groups and assign companies to the group they belong to.</p></div><button class="btn primary" id="new-group">＋&nbsp; Add group</button></div>
+					<div class="two-col">
+						<div class="card"><div class="card-head"><div><h2>Your groups</h2><p>Groups help organize related companies.</p></div></div><div class="table-wrap"><table><thead><tr><th>Group name</th><th>Companies</th><th></th></tr></thead><tbody id="group-rows"><tr><td><strong>North region</strong></td><td>2 companies</td><td><button class="btn danger delete-group">Remove</button></td></tr><tr><td><strong>Retail portfolio</strong></td><td>1 company</td><td><button class="btn danger delete-group">Remove</button></td></tr></tbody></table></div></div>
+						<form class="card" id="assignment-form"><div class="card-head"><div><h2>Company assignment</h2><p>Choose a company and its group.</p></div></div><div class="card-body"><div class="form-grid">
+							<div class="field full"><label for="assign-company">Company</label><select id="assign-company" required><option value="">Select a company</option><option>Acme Holdings Ltd</option><option>Brightpath Retail</option><option>Northstar Services</option></select></div>
+							<div class="field full"><label for="assign-group">Group</label><select id="assign-group" required><option value="">Select a group</option><option>North region</option><option>Retail portfolio</option></select></div>
+						</div><div class="actions"><button class="btn primary" type="submit">Assign company</button></div></div></form>
+					</div>
+					<div class="card"><div class="card-head"><div><h2>Company group assignments</h2><p>Current overview of how companies are organized.</p></div></div><div class="table-wrap"><table><thead><tr><th>Company</th><th>Group</th><th>Status</th></tr></thead><tbody id="assignment-rows"><tr><td><strong>Acme Holdings Ltd</strong></td><td>North region</td><td><span class="status">Assigned</span></td></tr><tr><td><strong>Brightpath Retail</strong></td><td>Retail portfolio</td><td><span class="status">Assigned</span></td></tr><tr><td><strong>Northstar Services</strong></td><td>North region</td><td><span class="status">Assigned</span></td></tr></tbody></table></div></div>
+				</section>
+
+				<section class="page" id="page-companies">
+					<div class="page-head"><div><div class="eyebrow">Organization</div><h1>Company setup</h1><p>A workspace directory for your companies. This is a page preview; no database is connected.</p></div><button class="btn primary" id="new-company">＋&nbsp; Add company</button></div>
+					<div class="card"><div class="card-head"><div><h2>Company directory</h2><p>View and organize the companies managed by your firm.</p></div><div class="toolbar"><input class="search" id="company-search" type="search" placeholder="Search companies…" aria-label="Search companies"></div></div><div class="table-wrap"><table id="company-table"><thead><tr><th>Company name</th><th>Registration no.</th><th>Group</th><th>Contact email</th><th>Status</th></tr></thead><tbody>
+						<tr><td><strong>Acme Holdings Ltd</strong></td><td>AC-10482</td><td>North region</td><td>finance@acme.example</td><td><span class="status">Active</span></td></tr>
+						<tr><td><strong>Brightpath Retail</strong></td><td>BR-20931</td><td>Retail portfolio</td><td>accounts@brightpath.example</td><td><span class="status">Active</span></td></tr>
+						<tr><td><strong>Northstar Services</strong></td><td>NS-31804</td><td>North region</td><td>office@northstar.example</td><td><span class="status pending">Pending</span></td></tr>
+					</tbody></table></div></div>
+					<div class="info-box"><strong>Preview only.</strong> Company records shown here are sample data for layout purposes and are not saved to a database.</div>
+				</section>
+
+				<section class="page" id="page-staff">
+					<div class="page-head"><div><div class="eyebrow">Access management</div><h1>Staff setup</h1><p>Manage employee accounts, roles, and sign-in credentials.</p></div><button class="btn primary" id="new-staff">＋&nbsp; Add staff member</button></div>
+					<div class="card"><div class="card-head"><div><h2>Staff directory</h2><p>Control who can access your workspace and what they can do.</p></div><div class="toolbar"><input class="search" id="staff-search" type="search" placeholder="Search staff…" aria-label="Search staff"></div></div><div class="table-wrap"><table id="staff-table"><thead><tr><th>Employee</th><th>Email / username</th><th>Role</th><th>Account status</th><th></th></tr></thead><tbody>
+						<tr><td><strong>Alex Morgan</strong></td><td>alex.morgan@example.com</td><td>Administrator</td><td><span class="status">Active</span></td><td><button class="btn edit-staff">Edit</button></td></tr>
+						<tr><td><strong>Jordan Lee</strong></td><td>jordan.lee@example.com</td><td>Staff</td><td><span class="status">Active</span></td><td><button class="btn edit-staff">Edit</button></td></tr>
+					</tbody></table></div></div>
+					<div class="info-box"><strong>Credential safety:</strong> Set or reset passwords through your secure authentication provider. Passwords should never be displayed or stored in this page.</div>
+				</section>
+			</div>
+		</main>
+	</div>
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="../Static/Javascript/settings.js"></script>
+	</body>
+</html>

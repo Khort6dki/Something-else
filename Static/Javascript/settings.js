@@ -1,0 +1,14 @@
+
+const navButtons=[...document.querySelectorAll('.nav button')];
+navButtons.forEach(button=>button.addEventListener('click',()=>{navButtons.forEach(item=>item.classList.toggle('active',item===button));document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page.id===`page-${button.dataset.page}`));}));
+let toastTimer;function notify(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+document.querySelectorAll('.local-form').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();notify('Firm details saved for this preview.')}));
+document.getElementById('new-group').addEventListener('click',()=>{const name=prompt('Enter a group name:');if(!name||!name.trim())return;const row=document.createElement('tr');row.innerHTML=`<td><strong>${escapeHTML(name.trim())}</strong></td><td>0 companies</td><td><button class="btn danger delete-group">Remove</button></td>`;document.getElementById('group-rows').append(row);document.querySelector('#assign-group').add(new Option(name.trim(),name.trim()));notify('Group added.');});
+document.getElementById('group-rows').addEventListener('click',event=>{if(event.target.classList.contains('delete-group')){event.target.closest('tr').remove();notify('Group removed.')}});
+document.getElementById('assignment-form').addEventListener('submit',event=>{event.preventDefault();const company=document.getElementById('assign-company').value,group=document.getElementById('assign-group').value;if(!company||!group)return;const row=document.createElement('tr');row.innerHTML=`<td><strong>${escapeHTML(company)}</strong></td><td>${escapeHTML(group)}</td><td><span class="status">Assigned</span></td>`;document.getElementById('assignment-rows').append(row);notify('Company assigned to group.');event.target.reset()});
+function escapeHTML(value){return value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+document.getElementById('new-company').addEventListener('click',()=>notify('Company creation is a visual preview only.'));
+document.getElementById('new-staff').addEventListener('click',()=>notify('Staff account setup is a visual preview.'));
+document.querySelectorAll('.edit-staff').forEach(button=>button.addEventListener('click',()=>notify('Manage credentials securely through your authentication provider.')));
+[['company-search','company-table'],['staff-search','staff-table']].forEach(([inputId,tableId])=>document.getElementById(inputId).addEventListener('input',event=>{const query=event.target.value.toLowerCase();document.querySelectorAll(`#${tableId} tbody tr`).forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(query))}));
+
