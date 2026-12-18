@@ -1,0 +1,184 @@
+
+:root {
+    --navy: #19324d;
+    --blue: #3f7cac;
+    --pale-blue: #eef4f8;
+    --border: #dfe6ec;
+    --text: #263544;
+    --muted: #738195;
+    --green: #5b9277;
+    --amber: #b98242;
+    --red: #b35d5d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: #f6f8fa;
+}
+
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 220px;
+    flex: 0 0 220px;
+    padding: 28px 20px;
+    color: white;
+    background: var(--navy);
+}
+
+.brand {
+    margin-bottom: 36px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.nav a {
+    display: block;
+    margin: 6px 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #d9e4ee;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a.active { color: white; background: rgba(255,255,255,.12); }
+
+main { flex: 1; min-width: 0; padding: 32px 40px; }
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+h1 { margin: 0; font-size: 26px; }
+
+.primary-btn {
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: white;
+    background: var(--blue);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+.stat span { display: block; color: var(--muted); font-size: 13px; }
+.stat strong { display: block; margin-top: 8px; font-size: 24px; }
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+input, select {
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 10px;
+    background: white;
+    color: var(--text);
+}
+
+input { width: 260px; }
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+th { color: var(--muted); background: #fafbfc; font-size: 12px; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+
+.person { display: flex; align-items: center; gap: 10px; }
+.avatar {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    background: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.progress {
+    width: 140px;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #edf1f4;
+}
+
+.progress div { height: 100%; background: var(--blue); }
+
+.status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.available { color: #47765d; background: #e8f2ed; }
+.status.busy { color: #8a652f; background: #f7eddf; }
+.status.overloaded { color: #9a5050; background: #f7e6e6; }
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(25,50,77,.45);
+}
+
+.modal.open { display: flex; }
+.modal-card { width: 420px; padding: 22px; border-radius: 8px; background: white; }
+.modal-card h2 { margin-top: 0; }
+.form-row { display: grid; gap: 6px; margin-bottom: 14px; }
+.form-row input, .form-row select { width: 100%; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
+.secondary-btn { border: 1px solid var(--border); border-radius: 6px; padding: 9px 14px; background: white; cursor: pointer; }
+
+@media (max-width: 900px) {
+    .sidebar { width: 70px; flex-basis: 70px; padding: 24px 10px; }
+    .brand { font-size: 0; }
+    .brand::first-letter { font-size: 20px; }
+    .nav a { padding: 10px 8px; text-align: center; }
+    main { padding: 24px 20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .stats { grid-template-columns: 1fr; }
+    .header { align-items: flex-start; gap: 12px; }
+    .toolbar { flex-direction: column; }
+    input { width: 100%; }
+}

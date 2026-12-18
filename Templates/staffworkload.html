@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Workload</title>
+  <link rel="stylesheet" href="../Static/Css/staffworkload.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">SJ Finance</div>
+      <nav class="nav">
+        <a href="#">Dashboard</a>
+        <a class="active" href="#">Staff Workload</a>
+        <a href="#">Projects</a>
+        <a href="#">Reports</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="header">
+        <h1>Staff Workload</h1>
+        <button class="primary-btn" id="assignBtn">+ Assign Task</button>
+      </div>
+
+      <section class="stats">
+        <div class="stat"><span>Total Staff</span><strong id="totalStaff">8</strong></div>
+        <div class="stat"><span>Active Tasks</span><strong id="activeTasks">24</strong></div>
+        <div class="stat"><span>Hours This Week</span><strong id="hoursWeek">286</strong></div>
+        <div class="stat"><span>Available Staff</span><strong id="availableStaff">3</strong></div>
+      </section>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search staff...">
+        <select id="department">
+          <option value="">All departments</option>
+          <option>Accounting</option>
+          <option>Finance</option>
+          <option>Compliance</option>
+          <option>Operations</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Staff Member</th>
+              <th>Department</th>
+              <th>Active Tasks</th>
+              <th>Workload</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="staffTable"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle">Assign Task</h2>
+      <form id="taskForm">
+        <div class="form-row">
+          <label for="staffSelect">Staff member</label>
+          <select id="staffSelect" required></select>
+        </div>
+        <div class="form-row">
+          <label for="taskName">Task name</label>
+          <input id="taskName" required placeholder="e.g. Monthly reconciliation">
+        </div>
+        <div class="form-row">
+          <label for="hours">Estimated hours</label>
+          <input id="hours" type="number" min="1" max="40" value="4" required>
+        </div>
+        <div class="actions">
+          <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+          <button type="submit" class="primary-btn">Assign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../Static/Javascript/staffworkload.js"></script>
+</body>
+</html>
