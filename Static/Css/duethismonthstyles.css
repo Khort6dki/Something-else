@@ -1,3 +1,8 @@
+/* ============================================================
+   Due This Month - calendar page
+   Sections: 1 Page and top bar | 2 Sidebar | 3 Month toolbar | 4 Calendar grid
+   ============================================================ */
+
 :root {
   --dtm-navy: #1f2940;
   --dtm-blue: #4c63d2;
@@ -13,9 +18,7 @@
   --dtm-white: #ffffff;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -25,65 +28,48 @@ body {
   background: #f6f7fb;
 }
 
-.due-this-month,
-.main-content,
-.dashboard-content {
-  min-height: 100vh;
-}
+button { font: inherit; cursor: pointer; }
+button:focus-visible,
+input:focus-visible,
+a:focus-visible { outline: 3px solid #4c63d233; outline-offset: 2px; }
 
-.page-header,
-.header {
+/* ---------- 1. Page and top bar ---------- */
+.calendar-page { min-height: 100vh; }
+
+.topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 32px;
+  gap: 28px;
+  padding: 18px 32px;
   background: var(--dtm-white);
   border-bottom: 1px solid var(--dtm-line);
 }
 
-.page-header h1,
-.header h1 {
+.brand {
+  color: var(--dtm-navy);
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar h1 {
   margin: 0;
   color: var(--dtm-navy);
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.2;
 }
 
-.back-button,
-.header-actions button,
-.add-button,
-button.primary {
-  border: 0;
-  border-radius: 8px;
-  padding: 10px 16px;
-  color: var(--dtm-white);
-  background: var(--dtm-blue);
-  font-weight: 700;
-  cursor: pointer;
-  transition: background .2s, transform .2s;
-}
-
-.back-button:hover,
-.header-actions button:hover,
-.add-button:hover,
-button.primary:hover {
-  background: var(--dtm-blue-dark);
-  transform: translateY(-1px);
-}
-
-.summary-cards,
-.stats-cards,
-.summary-grid {
+.calendar-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  padding: 24px 32px 8px;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px 32px 40px;
+  align-items: start;
 }
 
-.summary-card,
-.stat-card {
-  min-height: 112px;
+/* ---------- 2. Sidebar ---------- */
+.calendar-sidebar {
   padding: 20px;
   background: var(--dtm-white);
   border: 1px solid var(--dtm-line);
@@ -91,30 +77,60 @@ button.primary:hover {
   box-shadow: 0 4px 14px rgba(31, 41, 64, .04);
 }
 
-.summary-card h3,
-.stat-card h3,
-.summary-card .label,
-.stat-card .label {
-  margin: 0 0 10px;
+.today-button {
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--dtm-white);
+  background: var(--dtm-blue);
+  font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+
+.today-button:hover {
+  background: var(--dtm-blue-dark);
+  transform: translateY(-1px);
+}
+
+.sidebar-label {
+  margin: 24px 0 10px;
+  color: var(--dtm-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.calendar-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calendar-filter input { width: 16px; height: 16px; margin: 0; accent-color: var(--dtm-blue); }
+
+.calendar-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--dtm-blue);
+}
+
+.sidebar-note {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--dtm-line);
   color: var(--dtm-muted);
   font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .04em;
+  line-height: 1.5;
 }
 
-.summary-card .amount,
-.summary-card strong,
-.stat-card .amount,
-.stat-card strong {
-  color: var(--dtm-navy);
-  font-size: 24px;
-}
-
-.table-section,
-.due-table-container,
-.content-card {
-  margin: 16px 32px 32px;
+/* ---------- 3. Month toolbar ---------- */
+.calendar-main {
   overflow: hidden;
   background: var(--dtm-white);
   border: 1px solid var(--dtm-line);
@@ -122,159 +138,160 @@ button.primary:hover {
   box-shadow: 0 4px 16px rgba(31, 41, 64, .04);
 }
 
-.table-header,
-.section-header {
+.calendar-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 20px;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--dtm-line);
 }
 
-.table-header h2,
-.section-header h2 {
-  margin: 0;
+.month-navigation { display: flex; align-items: center; gap: 8px; }
+
+.month-navigation h2 {
+  margin: 0 0 0 10px;
   color: var(--dtm-navy);
-  font-size: 18px;
+  font-size: 20px;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--dtm-line);
+  border-radius: 8px;
+  color: var(--dtm-navy);
+  background: var(--dtm-white);
+  font-size: 22px;
+  line-height: 1;
 }
 
-th,
-td {
-  padding: 15px 20px;
-  text-align: left;
-  border-bottom: 1px solid var(--dtm-line);
-  vertical-align: middle;
+.icon-button:hover { background: var(--dtm-sky); }
+
+.view-picker {
+  display: inline-flex;
+  padding: 3px;
+  background: #f2f4f8;
+  border-radius: 10px;
 }
 
-th {
+.view-button {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--dtm-muted);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.view-button:hover { color: var(--dtm-navy); }
+
+.view-button.is-active {
+  color: var(--dtm-navy);
+  background: var(--dtm-white);
+  box-shadow: 0 1px 4px rgba(31, 41, 64, .12);
+}
+
+/* ---------- 4. Calendar grid ---------- */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekday {
+  padding: 12px 8px;
   color: var(--dtm-muted);
   background: #fafbfc;
+  border-bottom: 1px solid var(--dtm-line);
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-
-tbody tr {
-  transition: background .18s;
-}
-
-tbody tr:hover {
-  background: #fafbff;
-}
-
-tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.amount,
-.amount-due,
-.due-amount,
-td.amount {
-  color: var(--dtm-navy);
-  font-weight: 800;
-}
-
-.status,
-.badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.status.overdue,
-.status.due,
-.badge.overdue,
-.badge.due {
-  color: #bd4551;
-  background: var(--dtm-red-soft);
-}
-
-.status.paid,
-.badge.paid,
-.status.completed,
-.badge.completed {
-  color: #27775b;
-  background: var(--dtm-green-soft);
-}
-
-.status.pending,
-.badge.pending {
-  color: var(--dtm-blue-dark);
-  background: var(--dtm-sky);
-}
-
-.action-button,
-.action-btn,
-td button {
-  border: 0;
-  border-radius: 7px;
-  padding: 7px 10px;
-  color: var(--dtm-blue-dark);
-  background: var(--dtm-sky);
   font-weight: 700;
-  cursor: pointer;
+  letter-spacing: .05em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.empty-state,
-.no-data {
-  padding: 48px 20px;
+.calendar-loading {
+  grid-column: 1 / -1;
+  padding: 60px 20px;
   color: var(--dtm-muted);
   text-align: center;
 }
 
-@media (max-width: 900px) {
-  .summary-cards,
-  .stats-cards,
-  .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* Day cells are created by the script, so any element added to the grid
+   (other than the headings and the loading message) is styled as a day. */
+.calendar-grid > :where(:not(.weekday):not(.calendar-loading)) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 112px;
+  padding: 8px;
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--dtm-line);
+  border-bottom: 1px solid var(--dtm-line);
+  color: var(--dtm-text);
+  background: var(--dtm-white);
+  font-size: 13px;
+  text-align: left;
+}
 
-  .table-section,
-  .due-table-container,
-  .content-card {
-    overflow-x: auto;
-  }
+.calendar-grid > :where(:not(.weekday):not(.calendar-loading)):nth-child(7n) { border-right: 0; }
+
+.calendar-grid > button:not(.weekday):hover { background: #fafbff; }
+
+/* Class names the script can use for special days */
+.calendar-day.is-today .day-number,
+.is-today .day-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  color: var(--dtm-white);
+  background: var(--dtm-blue);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.calendar-grid > .is-outside-month,
+.calendar-grid > .is-other-month { color: #b4bac7; background: #fafbfc; }
+
+.calendar-grid > .is-selected { box-shadow: inset 0 0 0 2px var(--dtm-blue); }
+
+/* Bills shown inside a day */
+.bill, .calendar-event {
+  display: block;
+  margin-top: 4px;
+  padding: 3px 7px;
+  overflow: hidden;
+  color: var(--dtm-blue-dark);
+  background: var(--dtm-sky);
+  align-self: stretch;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bill.is-overdue, .calendar-event.is-overdue { color: #bd4551; background: var(--dtm-red-soft); }
+.bill.is-paid, .calendar-event.is-paid { color: #27775b; background: var(--dtm-green-soft); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) {
+  .calendar-layout { grid-template-columns: 1fr; padding: 16px; }
+  .topbar { padding: 16px; gap: 16px; flex-wrap: wrap; }
 }
 
 @media (max-width: 640px) {
-  .page-header,
-  .header {
-    align-items: flex-start;
-    padding: 18px 16px;
-  }
-
-  .page-header h1,
-  .header h1 {
-    font-size: 21px;
-  }
-
-  .summary-cards,
-  .stats-cards,
-  .summary-grid {
-    grid-template-columns: 1fr;
-    padding: 16px 16px 8px;
-  }
-
-  .table-section,
-  .due-table-container,
-  .content-card {
-    margin: 12px 16px 20px;
-  }
-
-  th,
-  td {
-    padding: 12px 14px;
-  }
-
-  table {
-    min-width: 680px;
-  }
+  .topbar h1 { font-size: 20px; }
+  .calendar-toolbar { padding: 14px; }
+  .calendar-grid > :where(:not(.weekday):not(.calendar-loading)) { min-height: 72px; padding: 5px; font-size: 12px; }
+  .weekday { padding: 10px 2px; font-size: 11px; letter-spacing: 0; }
+  .bill, .calendar-event { padding: 2px 4px; font-size: 11px; }
 }
